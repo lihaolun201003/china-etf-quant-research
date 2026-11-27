@@ -1,0 +1,24 @@
+[data]
+tape_sha256 = "43989dc6af1efa51b81b4980e3d1f9506c6a9ca3f47ab621605d3f165d9a69b2"
+
+[splits]
+train = ["2026-05-28", "2026-08-31"]
+validation = ["2026-09-01", "2026-09-30"]
+test = ["2026-10-01", "2026-11-27"]
+
+[policy]
+main_cap = 1.0
+comparison_cap = 0.25
+ppo_decision_stride = 3
+technical_cooldown = 6
+rebalance_band = 0.025
+walk_months = ["2026-07", "2026-08", "2026-09"]
+walk_validation_sessions = 5
+
+[ppo]
+seeds = [3119, 6197]
+steps = 24576
+walk_steps = 8192
+rollout = 512
+episode_days = 6
+turnover_penalty_bps = [0.5, 2.0]

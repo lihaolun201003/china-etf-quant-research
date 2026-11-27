@@ -13,6 +13,19 @@ uv run pytest -q
 
 没有 uv 时，可使用 Python 3.11 虚拟环境并执行 `python -m pip install -e ".[test]"`。激活后使用下文命令时去掉 `uv run`。
 
+## Phase 3 五分钟自主量化比赛
+
+[Phase 3 完整报告](docs/reports/PHASE_3_AUTONOMOUS_TRADING_REPORT.md) · [半年探索榜](results/phase3/leaderboard_A.csv) · [留出比赛榜](results/phase3/leaderboard_B.csv) · [图表](results/phase3/figures/) · [PPO 权重](models/phase3/)
+
+阶段复用已有分钟快照与日线库。每个正式账户从 100,000 元连续回放，不在盘中、跨日或跨月充值。新 PPO 模型按下一阶段净值变化训练，Phase 2B 的订单执行模型独立保留。
+
+```sh
+uv run --locked --with-requirements requirements-phase2b.txt python -m etfquant.autonomous.competition all
+uv run --locked python scripts/make_autonomous_report.py
+```
+
+用 `evaluate` 可从已训练的冻结检查点重跑比赛和敏感性实验，用 `figures` 可单独重画图表。实验时间、仓位与训练设置见 [Phase 3 配置](configs/phase3.toml)。
+
 ## Phase 2B 独立母单对照
 
 [Phase 2B 报告](docs/reports/PHASE_2B_EXECUTION_COMPARISON.md) · [模型汇总](results/phase2b/summary.csv) · [图表](results/phase2b/figures/)

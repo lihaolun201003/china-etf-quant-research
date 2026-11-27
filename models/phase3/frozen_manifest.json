@@ -1,0 +1,100 @@
+{
+  "chosen": {
+    "key": "main_seed_3119",
+    "seed": 3119,
+    "penalty_bps": 0.5,
+    "steps": 24576,
+    "val_nav": 100000.0,
+    "val_drawdown": 0.0,
+    "sha256": "2c3d1d6b61f8be6a641157ce534bb05d1d58fa543353650dc9038d383fe98f1a",
+    "train_first": "2026-05-28",
+    "train_last": "2026-08-31",
+    "val_first": "2026-09-01",
+    "val_last": "2026-09-30"
+  },
+  "main": [
+    {
+      "key": "main_seed_3119",
+      "seed": 3119,
+      "penalty_bps": 0.5,
+      "steps": 24576,
+      "val_nav": 100000.0,
+      "val_drawdown": 0.0,
+      "sha256": "2c3d1d6b61f8be6a641157ce534bb05d1d58fa543353650dc9038d383fe98f1a",
+      "train_first": "2026-05-28",
+      "train_last": "2026-08-31",
+      "val_first": "2026-09-01",
+      "val_last": "2026-09-30"
+    },
+    {
+      "key": "main_seed_6197",
+      "seed": 6197,
+      "penalty_bps": 2.0,
+      "steps": 24576,
+      "val_nav": 92129.11129,
+      "val_drawdown": -0.09142962908654029,
+      "sha256": "efda41284ec82852b9b663c49d14439273ca350e3b84b74b82b2aa192e9fb854",
+      "train_first": "2026-05-28",
+      "train_last": "2026-08-31",
+      "val_first": "2026-09-01",
+      "val_last": "2026-09-30"
+    },
+    {
+      "key": "seed_check_6197",
+      "seed": 6197,
+      "penalty_bps": 0.5,
+      "steps": 24576,
+      "val_nav": 95602.36031999995,
+      "val_drawdown": -0.05953339596702589,
+      "sha256": "72f33b55ddc0995b3a6ea48802065fe16cfa27de39bf392026dbb86c934e94cd",
+      "train_first": "2026-05-28",
+      "train_last": "2026-08-31",
+      "val_first": "2026-09-01",
+      "val_last": "2026-09-30"
+    }
+  ],
+  "walk": {
+    "2026-07": {
+      "key": "walk_2026-07",
+      "seed": 3220,
+      "penalty_bps": 0.5,
+      "steps": 8192,
+      "val_nav": 102290.57532000002,
+      "val_drawdown": -0.0298762621247316,
+      "sha256": "69c13411555fce640fef2af498a2838bae9a5ab6b8b9f69afa1cebacdc971d41",
+      "train_first": "2026-05-28",
+      "train_last": "2026-06-23",
+      "val_first": "2026-06-24",
+      "val_last": "2026-06-30"
+    },
+    "2026-08": {
+      "key": "walk_2026-08",
+      "seed": 3221,
+      "penalty_bps": 0.5,
+      "steps": 8192,
+      "val_nav": 100259.78336,
+      "val_drawdown": -0.04920917248618817,
+      "sha256": "cfb4338e15c24655b824df23d07f8fbee64844e31e820e31416e6873f3f27cba",
+      "train_first": "2026-05-28",
+      "train_last": "2026-07-24",
+      "val_first": "2026-07-27",
+      "val_last": "2026-07-31"
+    },
+    "2026-09": {
+      "key": "walk_2026-09",
+      "seed": 3222,
+      "penalty_bps": 0.5,
+      "steps": 8192,
+      "val_nav": 103040.97617,
+      "val_drawdown": -0.005088448813338031,
+      "sha256": "4f2c46ceeb154b67181ab0871daa550801c68c07c844c68f9f202e9b702e2889",
+      "train_first": "2026-05-28",
+      "train_last": "2026-08-24",
+      "val_first": "2026-08-25",
+      "val_last": "2026-08-31"
+    }
+  },
+  "sb3": "2.7.1",
+  "torch": "2.8.0+cpu",
+  "tape_sha256": "43989dc6af1efa51b81b4980e3d1f9506c6a9ca3f47ab621605d3f165d9a69b2"
+}

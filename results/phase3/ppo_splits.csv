@@ -1,0 +1,4 @@
+experiment,scenario,model,name,first,last,initial_cash,final_nav,profit,cumulative,cagr,volatility,max_drawdown,sharpe,sortino,calmar,excess_return,information_ratio,turnover,annual_turnover,trades,cost,max_drawdown_sessions,winning_sell_rate,buy_count,sell_count,commission,slippage,trading_cost,pre_cost_same_fills,average_holding_minutes,average_cash_weight,max_single_weight,sessions
+train,split,ppo,PPO,2026-05-28,2026-08-31,100000.0,100000.0,0.0,0.0,0.0,0.0,0.0,,,,,,0.0,0.0,0,0.0,0,,0,0,0.0,0.0,0.0,0.0,,1.0,0.0,67
+validation,split,ppo,PPO,2026-09-01,2026-09-30,100000.0,100000.0,0.0,0.0,0.0,0.0,0.0,,,,,,0.0,0.0,0,0.0,0,,0,0,0.0,0.0,0.0,0.0,,1.0,0.0,21
+test,split,ppo,PPO,2026-10-08,2026-11-27,100000.0,100000.0,0.0,0.0,0.0,0.0,0.0,,,,,,0.0,0.0,0,0.0,0,,0,0,0.0,0.0,0.0,0.0,,1.0,0.0,37

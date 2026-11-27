@@ -1,0 +1,16 @@
+[
+  {
+    "experiment": "B",
+    "model": "bands",
+    "code": "159920",
+    "day": "2026-10-16",
+    "fills": 5
+  },
+  {
+    "experiment": "A",
+    "model": "ppo",
+    "code": "512800",
+    "day": "2026-09-28",
+    "fills": 9
+  }
+]
