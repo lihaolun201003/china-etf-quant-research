@@ -1,0 +1,48 @@
+# 中国 ETF 量化投资研究系统
+
+用一套逐日交易和记账引擎，对中国场内 ETF 的九类经典策略做可复现的历史研究。仓库提供回测程序、2022–2025 年样本外实验结果、图表和交易审计。行情和数据库可用命令行在本地生成。
+
+## 快速开始
+
+从项目根目录运行。使用 Python 3.11，Windows 已验证。
+
+```sh
+uv sync --locked --extra test --python 3.11
+uv run pytest -q
+```
+
+没有 uv 时，可使用 Python 3.11 虚拟环境并执行 `python -m pip install -e ".[test]"`。激活后使用下文命令时去掉 `uv run`。
+
+## 数据与实验
+
+```sh
+uv run etf-research build --end 2026-11-27
+uv run etf-research experiment --workers 4
+uv run python scripts/audit_results.py
+uv run python scripts/make_report.py
+uv run pytest -q
+```
+
+有 `data/raw` 时，`build` 会离线重建。净值、季度规模及少量核验披露可分别查询 `fund_nav`、`fund_aum`、`verified_listings` 和 `fund_fees`。首次获取数据或按指定截止日更新时，使用 `update`。它会复用已缓存的历史时间片，重新取得新的尾部时间片、因子和基金概况，并重建数据库。终止日期应放在当前已知交易日历内。供应商可能补录历史数据，需保留本地快照才能逐字节复用同一数据版本。
+
+```sh
+uv run etf-research update --end 2026-11-27 --akshare
+uv run etf-research query "SELECT code, min(date), max(date), count(*) FROM bars GROUP BY code ORDER BY code"
+uv run etf-research query "SELECT date, close, return_index FROM bars WHERE code='510300' ORDER BY date DESC LIMIT 10"
+```
+
+| 路径 | 内容 |
+| --- | --- |
+| [研究报告](docs/reports/PHASE_1_CLASSICAL_MODELS_REPORT.md) | 实际覆盖、样本外结果、稳健性和研究局限 |
+| [模型与执行口径](docs/methodology/model_and_execution.md) | 策略、交易仿真、收益与时点定义 |
+| [数据与开源来源](docs/methodology/sources.md) | 归档出处、接口验证、供应商和许可 |
+| [实验配置](configs/experiment.toml) | 资金、成本、时间切分、流动性和统计种子 |
+| [ETF 研究元数据](configs/universe.csv) | 代表性样本、跟踪指数和规则生效日 |
+| [质量统计](data/metadata/quality.json) | 字段完整度、数据范围和来源 |
+| [样本外主表](results/tables/primary_summary.csv) | 九类经典模型及基准指标 |
+| [实验清单](results/experiment_manifest.json) | 配置、输入版本与 Parquet 校验值 |
+| [交易核对](results/ledger_audit.json) | 逐日复算和成交约束检查 |
+
+`archive_bars` 是全归档浏览层，`bars` 是清洗验证后用于成交研究的代表性样本。E 组在已验证子集内动态选基。历史退市与时点元数据的覆盖情况见报告。
+
+加入策略时实现 `Signal(Context) -> pd.Series`，返回基金代码到目标权重的映射。注册模型后沿用 `Engine.run` 与现有指标计算。未来模型可在独立训练流程中构建信号，并通过同一接口回放。

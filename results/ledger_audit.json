@@ -1,0 +1,74 @@
+[
+  {
+    "model": "00",
+    "trades_checked": 2,
+    "sessions_checked": 969,
+    "max_nav_residual_cny": 4.3655745685100555e-11,
+    "max_weight_residual": 3.3306690738754696e-16,
+    "reject_and_retry_events": 10
+  },
+  {
+    "model": "01",
+    "trades_checked": 222,
+    "sessions_checked": 969,
+    "max_nav_residual_cny": 5.820766091346741e-11,
+    "max_weight_residual": 9.71445146547012e-17,
+    "reject_and_retry_events": 80
+  },
+  {
+    "model": "02",
+    "trades_checked": 173,
+    "sessions_checked": 969,
+    "max_nav_residual_cny": 4.3655745685100555e-11,
+    "max_weight_residual": 1.249000902703301e-16,
+    "reject_and_retry_events": 2
+  },
+  {
+    "model": "03",
+    "trades_checked": 193,
+    "sessions_checked": 969,
+    "max_nav_residual_cny": 7.275957614183426e-11,
+    "max_weight_residual": 4.440892098500626e-16,
+    "reject_and_retry_events": 6
+  },
+  {
+    "model": "04",
+    "trades_checked": 32,
+    "sessions_checked": 969,
+    "max_nav_residual_cny": 8.731149137020111e-11,
+    "max_weight_residual": 5.551115123125783e-16,
+    "reject_and_retry_events": 144
+  },
+  {
+    "model": "05",
+    "trades_checked": 245,
+    "sessions_checked": 969,
+    "max_nav_residual_cny": 5.820766091346741e-11,
+    "max_weight_residual": 2.220446049250313e-16,
+    "reject_and_retry_events": 5
+  },
+  {
+    "model": "06",
+    "trades_checked": 279,
+    "sessions_checked": 969,
+    "max_nav_residual_cny": 5.820766091346741e-11,
+    "max_weight_residual": 1.6653345369377348e-16,
+    "reject_and_retry_events": 44
+  },
+  {
+    "model": "07",
+    "trades_checked": 198,
+    "sessions_checked": 969,
+    "max_nav_residual_cny": 1.1641532182693481e-10,
+    "max_weight_residual": 5.551115123125783e-16,
+    "reject_and_retry_events": 7
+  },
+  {
+    "model": "08",
+    "trades_checked": 317,
+    "sessions_checked": 969,
+    "max_nav_residual_cny": 8.731149137020111e-11,
+    "max_weight_residual": 2.220446049250313e-16,
+    "reject_and_retry_events": 4
+  }
+]

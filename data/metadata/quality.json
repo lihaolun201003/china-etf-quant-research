@@ -1,0 +1,107 @@
+{
+  "vendor_end": "2026-11-27",
+  "vendor_acquired_utc": "2026-11-27T16:21:03.150582+00:00",
+  "archive_revision": "1befd61ca0df43f95a7d7f9b8f873db92fb0e3ee",
+  "archive_sha256": "a26e88a7da0e8ed6f9e6b73d0a74ff1739cbb46503d0e745c36de31fd8ed4559",
+  "archive_files": 1710,
+  "archive_nonempty_codes": 1668,
+  "archive_rows": 1941956,
+  "archive_first": "2004-12-20",
+  "archive_last": "2025-11-17",
+  "archive_types": {
+    "ETF": 1320,
+    "LOF_or_other": 382,
+    "ETF_code_candidate": 8
+  },
+  "archive_rejections": {
+    "error_file": 39,
+    "input": 1950590,
+    "duplicates": 0,
+    "bad_price": 8634,
+    "bad_volume": 0,
+    "bad_amount": 0,
+    "bad_date": 0,
+    "rejected": 8634
+  },
+  "archive_coverage": [
+    {
+      "kind": "ETF",
+      "codes": 1313,
+      "rows": 1198735,
+      "first": "2005-02-23 00:00:00",
+      "last": "2025-11-17 00:00:00"
+    },
+    {
+      "kind": "ETF_code_candidate",
+      "codes": 5,
+      "rows": 5391,
+      "first": "2018-07-13 00:00:00",
+      "last": "2025-11-17 00:00:00"
+    },
+    {
+      "kind": "LOF_or_other",
+      "codes": 350,
+      "rows": 737830,
+      "first": "2004-12-20 00:00:00",
+      "last": "2025-11-17 00:00:00"
+    }
+  ],
+  "archive_field_completeness": {
+    "date": 1.0,
+    "open": 1.0,
+    "high": 1.0,
+    "low": 1.0,
+    "close": 1.0,
+    "volume": 1.0,
+    "amount": 1.0
+  },
+  "archive_subtick_close": 445346,
+  "research_codes": 25,
+  "research_rows": 69471,
+  "research_first": "2005-02-23",
+  "research_last": "2026-11-27",
+  "research_sources": {
+    "sina": 68975,
+    "tencent": 496
+  },
+  "research_completeness": {
+    "open": 1.0,
+    "high": 1.0,
+    "low": 1.0,
+    "close": 1.0,
+    "volume": 1.0,
+    "amount": 0.9997552935757367,
+    "return_index": 1.0
+  },
+  "index_coverage": [
+    {
+      "code": "sh000300",
+      "min": "2005-04-08 00:00:00",
+      "max": "2026-11-27 00:00:00",
+      "count": 5252
+    },
+    {
+      "code": "sh000985",
+      "min": "2012-06-08 00:00:00",
+      "max": "2026-11-27 00:00:00",
+      "count": 3325
+    }
+  ],
+  "profile_coverage": {
+    "nav_codes": 24,
+    "nav_rows": 66400,
+    "matched_premium_rows": 66010,
+    "aum_codes": 25,
+    "aum_rows": 125,
+    "published_at_known": false,
+    "verified_listing_codes": 6,
+    "verified_fee_codes": 1
+  },
+  "missing_fields": [
+    "listing_date",
+    "delisting_date",
+    "management_fee",
+    "custody_fee"
+  ],
+  "failed_requests": []
+}

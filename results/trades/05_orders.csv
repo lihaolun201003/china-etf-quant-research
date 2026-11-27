@@ -1,0 +1,6 @@
+date,signal_date,code,side,reason
+2024-10-08,2024-09-30,510050,buy,limit_at_open
+2024-10-08,2024-09-30,510300,buy,limit_at_open
+2024-10-08,2024-09-30,510500,buy,limit_at_open
+2024-10-08,2024-09-30,512100,buy,limit_at_open
+2024-11-01,2024-10-31,159915,buy,missing_open
