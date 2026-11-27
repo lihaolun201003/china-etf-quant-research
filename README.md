@@ -13,6 +13,19 @@ uv run pytest -q
 
 没有 uv 时，可使用 Python 3.11 虚拟环境并执行 `python -m pip install -e ".[test]"`。激活后使用下文命令时去掉 `uv run`。
 
+## Phase 2B 独立母单对照
+
+[Phase 2B 报告](docs/reports/PHASE_2B_EXECUTION_COMPARISON.md) · [模型汇总](results/phase2b/summary.csv) · [图表](results/phase2b/figures/)
+
+Phase 2B 直接读取已有的 Phase 2 分钟快照和日线库。下列命令训练 PPO、在验证集选参、回放测试母单并输出图表。用 `evaluate` 可复用已保存的训练权重。
+
+```sh
+uv run --locked --with-requirements requirements-phase2b.txt python -m etfquant.execution.phase2b all
+uv run --locked python scripts/make_execution_comparison_report.py
+```
+
+日期、订单和训练配置见 [Phase 2B 配置](configs/execution_2b.toml)。分钟数据保存在本地，不随仓库分发。
+
 ## Phase 2 五分钟执行研究
 
 [Phase 2 研究报告](docs/reports/PHASE_2_EXECUTION_MODELS_REPORT.md)和[63 组实验结果](results/phase2/matrix.csv)可直接查看。图表、订单账本及数据质量核验见 [Phase 2 结果目录](results/phase2/)。
