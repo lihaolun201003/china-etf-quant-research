@@ -13,6 +13,19 @@ uv run pytest -q
 
 没有 uv 时，可使用 Python 3.11 虚拟环境并执行 `python -m pip install -e ".[test]"`。激活后使用下文命令时去掉 `uv run`。
 
+## Phase 2 五分钟执行研究
+
+[Phase 2 研究报告](docs/reports/PHASE_2_EXECUTION_MODELS_REPORT.md)和[63 组实验结果](results/phase2/matrix.csv)可直接查看。图表、订单账本及数据质量核验见 [Phase 2 结果目录](results/phase2/)。
+
+从项目根目录运行。Phase 2 使用 Phase 1 日线数据库生成信号。若本地尚无日线数据库，先执行本页下方的 `etf-research update`。
+
+```sh
+uv run python -m etfquant.execution.cli all
+uv run python scripts/make_execution_report.py
+```
+
+`all` 获取分钟数据、校验、回放并绘图。复用已缓存的快照时可分别执行 `build`、`experiment` 和 `figures`。研究日期、撮合假设和算法参数见 [Phase 2 配置](configs/execution.toml)。供应商行情与本地 SQLite 账本快照存于 `data/minute/`。实验结果输出到 `results/phase2/`。
+
 ## 数据与实验
 
 ```sh

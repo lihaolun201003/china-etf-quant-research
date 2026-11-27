@@ -1,0 +1,96 @@
+{
+  "config": {
+    "experiment": {
+      "start": "2026-05-28",
+      "end": "2026-11-27",
+      "pool": "C",
+      "modes": [
+        "base",
+        "optimistic",
+        "conservative"
+      ],
+      "benchmark_codes": [
+        "510300",
+        "511010",
+        "518880"
+      ],
+      "benchmark_notional": 25000.0
+    },
+    "algorithm": {
+      "window": 12,
+      "limit_bps": 8.0,
+      "limit_ttl": 3,
+      "pov_rate": 0.01,
+      "vwap_days": 10,
+      "ac_kappa": 0.16,
+      "adaptive_ttl": 2,
+      "adaptive_bps": 7.0,
+      "collar_bps": 150.0
+    }
+  },
+  "execution_costs": {
+    "initial_cash": 100000.0,
+    "commission_bps": 3.0,
+    "minimum_commission": 5.0,
+    "slippage_bps": 5.0,
+    "participation": 0.01,
+    "max_weight": 1.0,
+    "lot": 100
+  },
+  "minute_snapshot": {
+    "from": "2026-05-28",
+    "to": "2026-11-27",
+    "codes": 25,
+    "expected_sessions": 125,
+    "bars": 147720,
+    "zero_volume_bars": 72,
+    "null_amount_bars": 141923,
+    "matched_daily_ohlcv": 2682,
+    "matched_daily_close_volume": 3125,
+    "price_mismatches_gt_one_tick": {
+      "open": 55,
+      "close": 0,
+      "high": 217,
+      "low": 216
+    },
+    "raw_volume_max_difference_shares": 0.0,
+    "delayed_open_patterns": 190,
+    "all_25_full_sessions": 36,
+    "all_25_longest_full_run": 21,
+    "all_25_longest_full_start": "2026-06-29",
+    "all_25_longest_full_end": "2026-07-27",
+    "source_errors": {},
+    "raw_files": 246,
+    "tape_sha256": "43989dc6af1efa51b81b4980e3d1f9506c6a9ca3f47ab621605d3f165d9a69b2"
+  },
+  "primary_runs": 63,
+  "all_runs": 189,
+  "standard_runs": 924,
+  "rebalances_by_strategy": {
+    "00": 1,
+    "01": 7,
+    "02": 7,
+    "03": 7,
+    "04": 7,
+    "05": 7,
+    "06": 7,
+    "07": 7,
+    "08": 7
+  },
+  "unavailable_runs": 0,
+  "daily_reference": "same-window Phase 1 next-open engine",
+  "phase1_manifest": {
+    "actions.parquet": "6cc11f7c1108f35c5510456885df05a0aa3cdf46f548fd7cd8c5eae22b9f9303",
+    "archive_bars.parquet": "e62843574475b88d239180f4284391883d3a2c2c06e821190b75df8fd9fd8025",
+    "archive_instruments.parquet": "95529aa13cf1ba14724b73fb2d960423c2108a82d9fd9df22a9116bd02aea578",
+    "bars.parquet": "52e3359b995ec70787f5f2ccdbadd16884b11039a750a3a17f9f9749bf9dda06",
+    "fund_aum.parquet": "4e7b2d8cb455c05b66bf516436f244811ba6ab78f92f60aa6ea381001b24e5a4",
+    "fund_fees.parquet": "f6718036e0886dff860c573fb410c7c02b89718725cb9f713f5a7c2f8201d45b",
+    "fund_nav.parquet": "0dca2757e3871f56742a0ed0aea5f501f15cdde6bce0ee9a6629855a9eafc0db",
+    "index_bars.parquet": "d8dd46cebeec9624dc53dae6b57b9a4394ba44a6d8de4e8e2c15a238e46b7e64",
+    "instruments.parquet": "0d3b97b00f3d93c632000c5d1594b8f23382d1f6618adfd22b95a400e01b9336",
+    "research_audit.parquet": "e458b9fcdb8661d544053a1232b0ce909f9f6a985bca9dd55c5efb6d83fe4658",
+    "sessions.parquet": "8830b4618dda0d7a47d222ddd9881e5bff0993367537a4e4f2cd85c8826e003e",
+    "verified_listings.parquet": "e3062b5c2d5bdfa8c143a213c735d61d77c84f2f18ccff97dcc18bdd31743efe"
+  }
+}

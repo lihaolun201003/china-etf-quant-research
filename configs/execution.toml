@@ -1,0 +1,18 @@
+[experiment]
+start = "2026-05-28"
+end = "2026-11-27"
+pool = "C"
+modes = ["base", "optimistic", "conservative"]
+benchmark_codes = ["510300", "511010", "518880"]
+benchmark_notional = 25000.0
+
+[algorithm]
+window = 12
+limit_bps = 8.0
+limit_ttl = 3
+pov_rate = 0.01
+vwap_days = 10
+ac_kappa = 0.16
+adaptive_ttl = 2
+adaptive_bps = 7.0
+collar_bps = 150.0

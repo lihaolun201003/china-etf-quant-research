@@ -1,0 +1,11 @@
+{
+  "strategy": "03",
+  "algorithm": "06",
+  "date": "2026-08-03",
+  "code": "511010",
+  "orders": 6,
+  "fills": 2,
+  "cancelled": 5,
+  "rejected": 0,
+  "filled_shares": 300.0
+}

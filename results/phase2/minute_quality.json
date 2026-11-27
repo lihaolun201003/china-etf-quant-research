@@ -1,0 +1,26 @@
+{
+  "from": "2026-05-28",
+  "to": "2026-11-27",
+  "codes": 25,
+  "expected_sessions": 125,
+  "bars": 147720,
+  "zero_volume_bars": 72,
+  "null_amount_bars": 141923,
+  "matched_daily_ohlcv": 2682,
+  "matched_daily_close_volume": 3125,
+  "price_mismatches_gt_one_tick": {
+    "open": 55,
+    "close": 0,
+    "high": 217,
+    "low": 216
+  },
+  "raw_volume_max_difference_shares": 0.0,
+  "delayed_open_patterns": 190,
+  "all_25_full_sessions": 36,
+  "all_25_longest_full_run": 21,
+  "all_25_longest_full_start": "2026-06-29",
+  "all_25_longest_full_end": "2026-07-27",
+  "source_errors": {},
+  "raw_files": 246,
+  "tape_sha256": "43989dc6af1efa51b81b4980e3d1f9506c6a9ca3f47ab621605d3f165d9a69b2"
+}
