@@ -200,10 +200,12 @@ class Sleeve:
                               active, asof, at, deadline)
         return self.book.submit(order, at)
 
-    def seed(self, bar, observed, asof, *, submitted_at=None):
+    def seed(self, bar, observed, asof, *, submitted_at=None, budget=None):
         _, upper = self.book.bands[self.code]
         limit = min(upper, tick_round(observed * (1 + self.collar / 10_000)))
-        budget = min(self.capital * self.case.weight - self.seed_spent, self.book.free_cash)
+        if budget is None:
+            budget = self.capital * self.case.weight - self.seed_spent
+        budget = min(budget, self.book.free_cash)
         qty = lot_floor(budget / limit, self.book.execution.lot)
         while qty and qty * limit + self.book.fee(qty * limit) > budget + EPS:
             qty -= self.book.execution.lot

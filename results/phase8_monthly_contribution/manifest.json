@@ -1,0 +1,109 @@
+{
+  "code": "510050",
+  "accounts": 540,
+  "grid_accounts": 270,
+  "base_grid_accounts": 54,
+  "fills": 116938,
+  "added_flows": 2880,
+  "parameters": {
+    "initial": 5000,
+    "monthly": [
+      0,
+      1000,
+      2000
+    ],
+    "base_shares": 100,
+    "grid_spacing": 0.01,
+    "grid_weight": 0.2,
+    "matching": "base",
+    "fees": [
+      [
+        0,
+        0
+      ],
+      [
+        1.5,
+        0
+      ],
+      [
+        1.5,
+        0.1
+      ],
+      [
+        1.5,
+        1
+      ],
+      [
+        1.5,
+        5
+      ]
+    ]
+  },
+  "coverage": {
+    "half_5m": {
+      "start": "2026-05-28",
+      "end": "2026-11-27",
+      "days": 125,
+      "bars": 6000
+    },
+    "half_15m": {
+      "start": "2026-05-28",
+      "end": "2026-11-27",
+      "days": 125,
+      "bars": 2000
+    },
+    "half_30m": {
+      "start": "2026-05-28",
+      "end": "2026-11-27",
+      "days": 125,
+      "bars": 1000
+    },
+    "year_30m": {
+      "start": "2025-11-28",
+      "end": "2026-11-27",
+      "days": 242,
+      "bars": 1936
+    },
+    "half_60m": {
+      "start": "2026-05-28",
+      "end": "2026-11-27",
+      "days": 125,
+      "bars": 500
+    },
+    "year_60m": {
+      "start": "2025-11-28",
+      "end": "2026-11-27",
+      "days": 242,
+      "bars": 968
+    }
+  },
+  "pinned": {
+    "minute_sha256": "43989dc6af1efa51b81b4980e3d1f9506c6a9ca3f47ab621605d3f165d9a69b2",
+    "database_sha256": "5ef973951ecc7d602c1894f26d5ef6cfa0568d98ce5f9fc61ad2d4866421a5e7",
+    "source_manifest_sha256": "b75042c1bc54c3d455a9a0e7ba3b7c53ffa9b06fdd47e6a8b2403118e02efdb3",
+    "experiment_config_sha256": "fc3632f10cc5084fa7d17f93456f03bdb06c56723325265344b488b3050925b5",
+    "base_config_sha256": "57a91583a04728020a2cb1639d748b6ce641b13faef2637a5fea7fa0d79a3c7d",
+    "sessions": 125,
+    "bars_per_etf": 6000,
+    "zero_volume_bars": {
+      "510050": 0,
+      "510300": 0
+    }
+  },
+  "phase7_manifest_sha256": "a68662fdf4cd3fb834a5188d55b2148a595197655e865db7500f4ca9b03cd86a",
+  "phase7_reference_sha256": "7a3a0e4c5895fff4fd99ae9d02ddacfca531ca417723996937ed6185fccdb6a5",
+  "output_files": {
+    "audit.csv": "23675e393d7ff1ef71d8c2e1f17e07eaad94b8dd1543114da0d5e534dfc9f843",
+    "baseline.csv": "b394bf808c87b0c5fb648303be295c831767544b5f55042ec92a4316bce2b47e",
+    "baseline_reproduction.csv": "dfe903ef49211c95af7908b5bc7d32cabd9ee63eb9b7105f9ca2186a353481f7",
+    "benchmarks.csv": "12dc9f7cc6d058361626bf7d55ae109d7036d616c52e7440b43af9e8959c3837",
+    "contributions.csv": "5fb032b5598e6e7f8da2ccf71579c741ff22abcf5224c5046651e0a952f133ac",
+    "daily_accounts.csv.gz": "859a8328595313b33d0bd6b5aad264756221bea4e4e59902a0d774575d42087d",
+    "fee_sensitivity.csv": "6bf0aad77ff5c1c7d8eb575bb9604499793f412dfd827271f9c550b2ca274a31",
+    "fills.csv.gz": "fb7548b64b476e1a4716b0aca08afbfa728e3c04fa6480a8cdbae5346402b004",
+    "grid_resizes.csv": "17b0abe7494864e36ea32df3f8cd5fe46beebcb0399c2ebd2b943b6429ae7d56",
+    "monthly_accounts.csv": "3a3340bbf56d0eb7efd2e9b9e80e384b8d2a955d677b319ddbe30c3c1b10e501",
+    "orders.csv.gz": "069715bfb54f901993815632af7dc1b04e15be740c689f85dd1bdfb43924536b",
+    "summary.csv": "b4843e45a4e74b9964fb33c8ad26e4227f04ceb9e93f089c62f5ddb625aa455d"
+  }
+}
