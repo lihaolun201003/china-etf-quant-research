@@ -39,6 +39,9 @@ class Session:
     rule: object
     reference: float
     bars: tuple
+    ex_action: object = None
+    record_action: object = None
+    pay_action: object = None
 
 
 def load():
@@ -197,7 +200,7 @@ class Sleeve:
                               active, asof, at, deadline)
         return self.book.submit(order, at)
 
-    def seed(self, bar, observed, asof):
+    def seed(self, bar, observed, asof, *, submitted_at=None):
         _, upper = self.book.bands[self.code]
         limit = min(upper, tick_round(observed * (1 + self.collar / 10_000)))
         budget = min(self.capital * self.case.weight - self.seed_spent, self.book.free_cash)
@@ -207,7 +210,8 @@ class Sleeve:
         if self.seed_remaining is not None:
             qty = min(qty, self.seed_remaining)
         if qty:
-            self.order("seed", 1, limit, qty, bar.start, asof, bar.end, active=True)
+            self.order("seed", 1, limit, qty, bar.start if submitted_at is None else submitted_at,
+                       asof, bar.end, active=True)
         elif self.seed_qty:
             self.finish_seed(asof)
 
@@ -265,7 +269,10 @@ class Sleeve:
             self.basis -= cost
             self.realized += qty * price - fee - cost
         if fill["parent_id"] != "seed":
-            self.pairs.add(self.labels[fill["order_id"]], fill["side"], qty, price, fee)
+            self.pairs.add(self.pair_edge(fill["order_id"]), fill["side"], qty, price, fee)
+
+    def pair_edge(self, order_id):
+        return self.labels[order_id]
 
     def after_fill(self, fill, at):
         self.account(fill)
@@ -291,9 +298,18 @@ class Sleeve:
         self.cash_zero |= self.book.cash <= EPS
         self.sold_out |= self.seed_at is not None and self.book.positions[self.code].shares <= EPS
 
+    def begin(self, session):
+        self.book.begin(session.open_at, {self.code: session.rule}, {self.code: session.reference})
+
+    def observe_bar(self, bar):
+        pass
+
+    def end(self, session, snapshot):
+        self.rows.append(snapshot)
+
     def run(self, sessions):
         for session in sessions:
-            self.book.begin(session.open_at, {self.code: session.rule}, {self.code: session.reference})
+            self.begin(session)
             observed, asof = session.reference, session.asof
             refresh = True
             pos = self.book.positions.get(self.code)
@@ -311,15 +327,16 @@ class Sleeve:
                     shares += fill["side"] * fill["qty"]
                 self.cash_path.append(self.book.cash)
                 self.share_path.append(shares)
+                self.observe_bar(bar)
                 if bar.volume:
                     observed, asof = bar.close, bar.end
             pos = self.book.positions.get(self.code)
             shares = pos.shares if pos else 0.
-            self.rows.append(dict(date=session.date, cash=self.book.cash, shares=shares,
-                                  mark=observed, market_value=shares * observed,
-                                  sellable=pos.sellable(session.date, False) if pos else 0.,
-                                  anchor=self.anchor, grid_generation=self.generation,
-                                  realized=self.realized, unrealized=shares * observed - self.basis))
+            self.end(session, dict(date=session.date, cash=self.book.cash, shares=shares,
+                                   mark=observed, market_value=shares * observed,
+                                   sellable=pos.sellable(session.date, False) if pos else 0.,
+                                   anchor=self.anchor, grid_generation=self.generation,
+                                   realized=self.realized, unrealized=shares * observed - self.basis))
         return self
 
     def pair_count(self):

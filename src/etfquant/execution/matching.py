@@ -9,6 +9,10 @@ from ..backtest import lot_floor, tick_round
 from .oms import EPS
 
 
+BAR_MINUTES = (5, 10, 15, 30, 60)
+SESSION_OPEN_MINUTES = (9 * 60 + 30, 13 * 60)
+
+
 @dataclass(frozen=True)
 class Candle:
     code: str
@@ -19,10 +23,11 @@ class Candle:
     close: float
     volume: float
     amount: float | None = None
+    minutes: int = 5
 
     @cached_property
     def start(self):
-        return self.end - pd.Timedelta(minutes=5)
+        return self.end - pd.Timedelta(minutes=self.minutes)
 
 
 @dataclass(frozen=True)
@@ -83,10 +88,11 @@ def candidate(order, candle, lower, upper, assumption, tick, slippage_bps):
 
 class Matcher:
     """Consume closed bar batches once. Historical and paper live use the same method."""
-    def __init__(self, book, mode="base", *, skip_two_sided=False):
+    def __init__(self, book, mode="base", *, skip_two_sided=False, adverse_ticks=0):
         self.book = book
         self.assumption = ASSUMPTIONS[mode]
         self.skip_two_sided = skip_two_sided
+        self.adverse_ticks = adverse_ticks
 
     def on_bars(self, bars):
         bars = tuple(bars)
@@ -94,12 +100,14 @@ class Matcher:
             raise ValueError("An empty bar batch cannot advance the clock")
         at = bars[0].end
         minute = at.hour * 60 + at.minute
-        if (at != at.floor("5min") or
-                not (575 <= minute <= 690 or 785 <= minute <= 900)):
-            raise ValueError("Bar end is outside the five-minute exchange grid")
+        width = bars[0].minutes
+        if (width not in BAR_MINUTES or at != at.floor("min") or
+                not any(0 < minute - start <= 120 and (minute - start) % width == 0
+                        for start in SESSION_OPEN_MINUTES)):
+            raise ValueError("Bar end is outside the exchange grid for its period")
         if self.book.last_bar is not None and at <= self.book.last_bar:
             raise ValueError("Duplicate or out-of-order bar batch")
-        if (any(b.end != at for b in bars) or len({b.code for b in bars}) != len(bars)
+        if (any(b.end != at or b.minutes != width for b in bars) or len({b.code for b in bars}) != len(bars)
                 or at.normalize() != self.book.day):
             raise ValueError("Bars must represent unique instruments at one active session time")
         for b in bars:
@@ -126,6 +134,17 @@ class Matcher:
             if offer is None:
                 continue
             price, queue_scale = offer
+            if self.adverse_ticks:
+                shift = self.adverse_ticks * tick
+                if not order.active:
+                    penetration = (order.limit - candle.low if order.side == 1
+                                   else candle.high - order.limit)
+                    if penetration + EPS < self.assumption.through_ticks * tick + shift:
+                        continue
+                if order.side == 1:
+                    price = min(order.limit, upper, candle.high, tick_round(price + shift))
+                else:
+                    price = max(order.limit, lower, candle.low, tick_round(price - shift))
             offers.append((order, candle, price, queue_scale, total_cap))
             if self.skip_two_sided and min(total_cap * queue_scale, order.remaining) >= execution.lot:
                 sides.setdefault(order.code, set()).add(order.side)

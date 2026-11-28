@@ -17,7 +17,7 @@ def rounded(price, tick):
     return math.floor(price / tick + .50000001) * tick
 
 
-def possible(order, bar, lower, upper, tick, mode, participation, remaining):
+def possible(order, bar, lower, upper, tick, mode, participation, remaining, adverse_ticks=0):
     scale, through, touch, improve = RULES[mode]
     lo, hi = max(lower, bar.low), min(upper, bar.high)
     if (not bar.volume or order.side * (bar.open - (upper if order.side == 1 else lower)) >= -1e-7
@@ -29,7 +29,7 @@ def possible(order, bar, lower, upper, tick, mode, participation, remaining):
         queue = 1.
     else:
         penetration = order.limit - bar.low if order.side == 1 else bar.high - order.limit
-        if penetration < -1e-7 or penetration + 1e-7 < through * tick:
+        if penetration < -1e-7 or penetration + 1e-7 < (through + adverse_ticks) * tick:
             return 0., 0.
         queue = touch if penetration <= 1e-7 else 1.
         price = order.limit
@@ -40,6 +40,9 @@ def possible(order, bar, lower, upper, tick, mode, participation, remaining):
                 price = hi if order.side == 1 else lo
     if not lo - TOL <= price <= hi + TOL or order.side * (price - order.limit) > TOL:
         return 0., 0.
+    if adverse_ticks:
+        shifted = rounded(price + order.side * adverse_ticks * tick, tick)
+        price = min(order.limit, hi, shifted) if order.side == 1 else max(order.limit, lo, shifted)
     return price, min(remaining, bar.volume * participation * scale * queue)
 
 
@@ -89,14 +92,54 @@ def audit(sleeve, sessions):
     quota = dict.fromkeys((1, -1), case.qty)
     max_cash_error = max_nav_error = 0.
     cash_floor = cash
-    check(not book.actions, "unexpected_corporate_action")
+    dividends, entitled, adjustment_count, epoch = 0., {}, 0, 0
+    shifts = iter(getattr(sleeve, "adjustments", ()))
+    splits = iter(book.actions)
+    adverse = sleeve.matcher.adverse_ticks
     for session, snapshot in zip(sessions, sleeve.rows, strict=True):
         today = 0.
         tick = session.rule.tick
+        if session.ex_action:
+            action = session.ex_action
+            if anchor is None and seed_shares:
+                anchor = rounded(seed_gross / seed_shares, tick)
+            old_anchor = anchor
+            prior_shares = shares
+            shares *= action.split
+            if anchor is not None:
+                anchor = rounded((anchor - action.cash) / action.split, tick)
+                moved_at = session.open_at
+                if action.split != 1:
+                    generation += 1
+                    quota = dict.fromkeys((1, -1), case.qty)
+            epoch += 1
+            item = next(shifts, {})
+            check(item.get("type") == "ex" and item.get("date") == session.date, "distribution_ex_date")
+            same(item.get("old_anchor") or 0., old_anchor or 0., "distribution_old_anchor")
+            same(item.get("new_anchor") or 0., anchor or 0., "distribution_new_anchor")
+            same(item.get("shares", float("inf")), prior_shares, "distribution_ex_shares")
+            same(item.get("split", float("inf")), action.split, "distribution_split_ratio")
+            if action.split != 1 and prior_shares:
+                recorded = next(splits, {})
+                check(recorded.get("at") == session.open_at, "split_oms_date")
+                same(recorded.get("old_shares", float("inf")), prior_shares, "split_oms_shares")
+                same(recorded.get("split", float("inf")), action.split, "split_oms_ratio")
+                same(recorded.get("credit", float("inf")), 0., "split_oms_cash")
+            adjustment_count += 1
+        if session.pay_action:
+            action = session.pay_action
+            credit = entitled.pop(action.ex, 0.) * action.cash
+            cash += credit
+            dividends += credit
+            item = next(shifts, {})
+            check(item.get("type") == "payment" and item.get("date") == session.date,
+                  "distribution_payment_date")
+            same(item.get("credit", float("inf")), credit, "distribution_payment")
+            adjustment_count += 1
         lower = rounded(session.reference * (1 - session.rule.limit), tick)
         upper = rounded(session.reference * (1 + session.rule.limit), tick)
         candles = {bar.end: bar for bar in session.bars}
-        starts = {bar.start for bar in session.bars}
+        starts = {bar.start: bar.end for bar in session.bars}
         expected_seed_mark = {session.asof: session.reference}
         for bar in session.bars:
             if bar.volume:
@@ -112,7 +155,7 @@ def audit(sleeve, sessions):
                 if o.active:
                     mark = expected_seed_mark.get(o.signal_at)
                     check(o.parent_id == "seed" and o.side == 1 and o.signal_at <= at
-                          and mark is not None and o.expires_at == at + pd.Timedelta(minutes=5),
+                          and mark is not None and o.expires_at == starts.get(at),
                           "invalid_seed_signal")
                     if mark:
                         same(o.limit, min(upper, rounded(mark * (1 + sleeve.collar / 10000), tick)),
@@ -153,7 +196,7 @@ def audit(sleeve, sessions):
                 if bar:
                     check(f["bar_start"] == bar.start and f["bar_open"] == bar.open, "wrong_market_bar")
                     expected_price, capacity = possible(o, bar, lower, upper, tick, case.mode,
-                                                        book.execution.participation, o.qty - executed[oid])
+                                                        book.execution.participation, o.qty - executed[oid], adverse)
                     same(price, expected_price, "unsupported_fill_price")
                     same(qty, math.floor((capacity + 1e-9) / 100) * 100, "unsupported_fill_quantity")
                     for other_id in live - {oid}:
@@ -161,7 +204,7 @@ def audit(sleeve, sessions):
                         if other.side != o.side:
                             _, other_capacity = possible(other, bar, lower, upper, tick, case.mode,
                                                          book.execution.participation,
-                                                         other.qty - executed[other_id])
+                                                         other.qty - executed[other_id], adverse)
                             check(other_capacity < 100, "ambiguous_two_sided_fill")
                 check(qty > 0 and qty % 100 == 0 and executed[oid] + qty <= o.qty + TOL, "overfill_or_bad_lot")
                 old_fee = fees[oid]
@@ -188,7 +231,7 @@ def audit(sleeve, sessions):
                     edge = tuple(sorted((rounded(o.limit + o.side * case.spacing, tick), rounded(o.limit, tick))))
                     # Integer tick keys avoid grouping artifacts from floating-point arithmetic.
                     edge = tuple(round(x / tick) for x in edge)
-                    pair_legs[edge][o.side].append((qty, price, charged))
+                    pair_legs[(epoch, *edge)][o.side].append((qty, price, charged))
                     quota[o.side] -= qty
                     if quota[o.side] == 0:
                         anchor, moved_at = o.limit, at
@@ -235,10 +278,20 @@ def audit(sleeve, sessions):
         same(snapshot["mark"], mark, "daily_mark_mismatch")
         same(snapshot["market_value"], marked, "daily_market_value_mismatch")
         same(snapshot["cash"], cash, "daily_cash_mismatch")
-        same(snapshot["realized"] + snapshot["unrealized"], cash + marked - sleeve.capital, "pnl_identity")
+        same(snapshot["realized"] + snapshot["unrealized"] + dividends,
+             cash + marked - sleeve.capital, "pnl_identity")
+        same(snapshot.get("dividend_income", 0.), dividends, "dividend_accumulation")
+        if session.record_action:
+            entitled[session.record_action.ex] = shares
+            item = next(shifts, {})
+            check(item.get("type") == "record" and item.get("date") == session.date, "record_date")
+            same(item.get("shares", float("inf")), shares, "record_shares")
+            adjustment_count += 1
         max_cash_error = max(max_cash_error, abs(snapshot["cash"] - cash))
         max_nav_error = max(max_nav_error, abs(snapshot["market_value"] + snapshot["cash"] - marked - cash))
     check(event is None and next(trades, None) is None, "unconsumed_order_events_or_fills")
+    check(next(shifts, None) is None, "unexpected_distribution_event")
+    check(next(splits, None) is None, "unexpected_oms_distribution")
     check(set(states) == set(book.orders), "order_export_mismatch")
     for oid, order in book.orders.items():
         check(states.get(oid) == order.status, "order_final_status")
@@ -251,9 +304,11 @@ def audit(sleeve, sessions):
     same(gross, sleeve.pairs.gross_profit, "pair_gross_profit")
     same(cash_floor, sleeve.cash_floor, "cash_minimum")
     check(sleeve.seed_at is not None and seed_shares > 0, "missing_initial_allocation")
-    return dict(sleeve=sleeve.code, passed=not errors, errors=sum(errors.values()),
-                details="; ".join(f"{name}={n}" for name, n in sorted(errors.items())),
-                orders=len(book.orders), fills=len(book.fills), sessions=len(sessions),
-                audited_cash=cash, audited_shares=shares, audited_final_asset=cash + marked,
-                audited_fee=sum(fees.values()), audited_grid_pairs=count, audited_grid_profit=net,
-                max_cash_error=max_cash_error, max_nav_error=max_nav_error)
+    result = dict(sleeve=sleeve.code, passed=not errors, errors=sum(errors.values()),
+                  details="; ".join(f"{name}={n}" for name, n in sorted(errors.items())),
+                  orders=len(book.orders), fills=len(book.fills), sessions=len(sessions),
+                  audited_cash=cash, audited_shares=shares, audited_final_asset=cash + marked,
+                  audited_fee=sum(fees.values()), audited_grid_pairs=count, audited_grid_profit=net)
+    if hasattr(sleeve, "adjustments"):
+        result.update(audited_dividends=dividends, distribution_events=adjustment_count)
+    return dict(result, max_cash_error=max_cash_error, max_nav_error=max_nav_error)

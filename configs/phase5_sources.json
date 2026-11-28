@@ -1,0 +1,74 @@
+[
+  {
+    "source": "Tencent mkline",
+    "attempt": "Paged backward for both codes, with extra old cursors and page sizes",
+    "outcome": "6,000 bars per ETF from 2026-05-28 to 2026-11-27; empty before 2026-05-28 09:35",
+    "url": "https://ifzq.gtimg.cn/appstock/app/kline/mkline"
+  },
+  {
+    "source": "PyTDX",
+    "attempt": "32 published TCP quote servers plus 3 alternate port-80 servers",
+    "outcome": "All timed out; no local LC5 source snapshot",
+    "url": "https://github.com/rainx/pytdx"
+  },
+  {
+    "source": "AKShare / Eastmoney",
+    "attempt": "Unadjusted 5-minute queries for both ETFs through AKShare and multiple direct HTTPS hosts",
+    "outcome": "TLS EOF; no bars obtained",
+    "url": "https://github.com/akfamily/akshare"
+  },
+  {
+    "source": "BaoStock",
+    "attempt": "Attempted anonymous SDK login before target queries",
+    "outcome": "TCP connection succeeded, but SDK login response timed out (10002007); target ETF support could not be verified",
+    "url": "http://baostock.com/"
+  },
+  {
+    "source": "Tushare etf_mins",
+    "attempt": "Official documentation and unauthenticated request for target ETFs",
+    "outcome": "TLS EOF; no authorized token. ETF-minute-specific entitlement; provider advertises >10 years and 8,000 rows per call. Generic historical minutes tariff is CNY 2,000/year; ETF entitlement price unverified.",
+    "url": "https://tushare.pro/document/2?doc_id=387"
+  },
+  {
+    "source": "JoinQuant JQData",
+    "attempt": "Checked official fund minute-query and access documentation",
+    "outcome": "No authenticated account. Published trial history window is limited; full access and historical quotes require an account/entitlement. No price or instrument depth verified.",
+    "url": "https://test.demo.joinquant.com/help/api/doc?id=10273&name=JQDatadoc"
+  },
+  {
+    "source": "Sina / Ifeng",
+    "attempt": "Direct historical 5-minute HTTP APIs for both ETFs",
+    "outcome": "TLS EOF, read timeout or 404 across providers and alternate Sina host; no bars obtained",
+    "url": "https://finance.sina.com.cn/"
+  },
+  {
+    "source": "OxFengyuan/stock_dataset",
+    "attempt": "Hugging Face folder listing and explicit target file probes from 2021 through 2024",
+    "outcome": "Folder available for equities; no target symbols found by exact path; dataset ends in 2024",
+    "url": "https://huggingface.co/datasets/OxFengyuan/stock_dataset"
+  },
+  {
+    "source": "GitHub iwerevip/free-stockdb_1",
+    "attempt": "Checked published ETF/minutes archive descriptions",
+    "outcome": "Advertises forward-adjusted minute data; excluded pending an unadjusted source and verified terms",
+    "url": "https://github.com/iwerevip/free-stockdb_1"
+  },
+  {
+    "source": "SSE Info",
+    "attempt": "Checked official market minute historical data product and tariff",
+    "outcome": "Application-based access; historical standalone minute K lines listed at CNY 20,000/year; scope/quote for desired years not confirmed",
+    "url": "https://www.sseinfo.com/services/cpfwjg/"
+  },
+  {
+    "source": "Yahoo Finance",
+    "attempt": "Five-minute historical chart query for both Shanghai ETFs in January 2022",
+    "outcome": "HTTP 422 for both; requested intraday history outside provider window",
+    "url": "https://query1.finance.yahoo.com/"
+  },
+  {
+    "source": "ZhunData / Diemeng",
+    "attempt": "Checked documented ETF archive access",
+    "outcome": "The archive advertises historical ETF minute data. No authenticated access or target rows obtained; observed depth and price not confirmed.",
+    "url": "https://zhundata.cn/hist-data-cloud.html"
+  }
+]
