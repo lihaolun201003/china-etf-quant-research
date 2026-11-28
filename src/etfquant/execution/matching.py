@@ -1,5 +1,6 @@
 """Deterministic fills under explicit OHLCV assumptions."""
 from dataclasses import dataclass
+from functools import cached_property
 import math
 
 import pandas as pd
@@ -19,7 +20,7 @@ class Candle:
     volume: float
     amount: float | None = None
 
-    @property
+    @cached_property
     def start(self):
         return self.end - pd.Timedelta(minutes=5)
 
@@ -82,9 +83,10 @@ def candidate(order, candle, lower, upper, assumption, tick, slippage_bps):
 
 class Matcher:
     """Consume closed bar batches once. Historical and paper live use the same method."""
-    def __init__(self, book, mode="base"):
+    def __init__(self, book, mode="base", *, skip_two_sided=False):
         self.book = book
         self.assumption = ASSUMPTIONS[mode]
+        self.skip_two_sided = skip_two_sided
 
     def on_bars(self, bars):
         bars = tuple(bars)
@@ -110,18 +112,27 @@ class Matcher:
         orders = sorted(self.book.working(), key=lambda o: (o.side, o.submitted_at, o.order_id))
         capacity = {}
         execution = self.book.execution
+        offers = []
+        sides = {}
         for order in orders:
             candle = available.get(order.code)
             if candle is None or not candle.volume or order.submitted_at > candle.start or order.expires_at < at:
                 continue
             total_cap = candle.volume * execution.participation * self.assumption.liquidity_scale
-            room = capacity.setdefault(order.code, total_cap)
+            capacity.setdefault(order.code, total_cap)
             lower, upper = self.book.bands[order.code]
             tick = self.book.rules[order.code].tick
             offer = candidate(order, candle, lower, upper, self.assumption, tick, execution.slippage_bps)
             if offer is None:
                 continue
             price, queue_scale = offer
+            offers.append((order, candle, price, queue_scale, total_cap))
+            if self.skip_two_sided and min(total_cap * queue_scale, order.remaining) >= execution.lot:
+                sides.setdefault(order.code, set()).add(order.side)
+        for order, candle, price, queue_scale, total_cap in offers:
+            if len(sides.get(order.code, ())) > 1:
+                continue
+            room = capacity[order.code]
             quota = min(room, total_cap * queue_scale, order.remaining)
             position = self.book.positions.get(order.code)
             odd_close = (order.side == -1 and position is not None

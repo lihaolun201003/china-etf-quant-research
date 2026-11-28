@@ -1,0 +1,108 @@
+{
+  "config": {
+    "experiment": {
+      "start": "2026-05-28",
+      "end": "2026-11-27",
+      "initial_cash": 100000,
+      "tape_sha256": "43989dc6af1efa51b81b4980e3d1f9506c6a9ca3f47ab621605d3f165d9a69b2"
+    },
+    "grid": {
+      "spacing": [
+        0.01,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ],
+      "shares": [
+        100,
+        500,
+        1000,
+        2000
+      ],
+      "initial_weight": [
+        0.2,
+        0.3,
+        0.5,
+        0.7,
+        0.8
+      ],
+      "seed_collar_bps": 10
+    },
+    "sensitivity": {
+      "commission_bps": [
+        1.0,
+        1.5,
+        2.0
+      ],
+      "minimum_commission": [
+        0,
+        5
+      ],
+      "matching": [
+        "base",
+        "optimistic",
+        "conservative"
+      ]
+    }
+  },
+  "base_execution": {
+    "initial_cash": 100000.0,
+    "commission_bps": 0.0,
+    "minimum_commission": 0.0,
+    "slippage_bps": 0.0,
+    "participation": 0.01,
+    "max_weight": 1.0,
+    "lot": 100
+  },
+  "data": {
+    "minute_sha256": "43989dc6af1efa51b81b4980e3d1f9506c6a9ca3f47ab621605d3f165d9a69b2",
+    "database_sha256": "5ef973951ecc7d602c1894f26d5ef6cfa0568d98ce5f9fc61ad2d4866421a5e7",
+    "source_manifest_sha256": "b75042c1bc54c3d455a9a0e7ba3b7c53ffa9b06fdd47e6a8b2403118e02efdb3",
+    "experiment_config_sha256": "fc3632f10cc5084fa7d17f93456f03bdb06c56723325265344b488b3050925b5",
+    "base_config_sha256": "57a91583a04728020a2cb1639d748b6ce641b13faef2637a5fea7fa0d79a3c7d",
+    "sessions": 125,
+    "bars_per_etf": 6000,
+    "zero_volume_bars": {
+      "510050": 0,
+      "510300": 0
+    }
+  },
+  "portfolios": {
+    "A": [
+      "510050"
+    ],
+    "B": [
+      "510300"
+    ],
+    "C": [
+      "510050",
+      "510300"
+    ],
+    "cash": []
+  },
+  "base_count": 300,
+  "fee_paid_count": 1800,
+  "other_matching_count": 600,
+  "benchmark_count": 43,
+  "audit_portfolio_count": 2743,
+  "audit_failures": 0,
+  "time_zone": "Asia/Shanghai",
+  "quote_eligibility": "submitted_at <= bar_start",
+  "intrabar_policy": "skip both eligible sides for the ETF on an ambiguous bar",
+  "capital_policy": "equal isolated sleeves, no transfers",
+  "fee_policy": "accumulate per submitted order, charge increment on each fill",
+  "cash_shortage_policy": "count transitions into a blocked next buy, including any sleeve",
+  "corporate_actions": {
+    "effective_events": [],
+    "excluded_announcement": {
+      "code": "510050",
+      "published": "2026-11-25",
+      "record_date": "2026-12-01",
+      "ex_date": "2026-12-02",
+      "payment_date": "2026-12-07",
+      "cash_per_share": 0.052,
+      "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-11-25/510050_20261125_6HA6.pdf"
+    }
+  }
+}
