@@ -63,7 +63,7 @@ def paired_totals(pair_legs, qty):
     return count, net, gross
 
 
-def audit(sleeve, sessions, *, opening=None):
+def audit(sleeve, sessions, *, opening=None, strategy=None):
     book = sleeve.book
     case = sleeve.case
     errors = Counter()
@@ -101,6 +101,7 @@ def audit(sleeve, sessions, *, opening=None):
     for session, snapshot in zip(sessions, sleeve.rows, strict=True):
         today = 0.
         tick = session.rule.tick
+        price_round = rounded if strategy is None else strategy.round_price
         seed_budget = sleeve.capital * case.weight
         if opening is not None:
             contribution, new_qty, seed_budget = opening(session, cash, shares, grid_qty)
@@ -112,6 +113,8 @@ def audit(sleeve, sessions, *, opening=None):
             if new_qty != grid_qty:
                 grid_qty = new_qty
                 quota = dict.fromkeys((1, -1), grid_qty)
+        if strategy is not None:
+            quota = strategy.begin(session, quota, grid_qty)
         if session.ex_action:
             action = session.ex_action
             if anchor is None and seed_shares and (opening is None or initial_qty):
@@ -149,8 +152,8 @@ def audit(sleeve, sessions, *, opening=None):
                   "distribution_payment_date")
             same(item.get("credit", float("inf")), credit, "distribution_payment")
             adjustment_count += 1
-        lower = rounded(session.reference * (1 - session.rule.limit), tick)
-        upper = rounded(session.reference * (1 + session.rule.limit), tick)
+        lower = price_round(session.reference * (1 - session.rule.limit), tick)
+        upper = price_round(session.reference * (1 + session.rule.limit), tick)
         candles = {bar.end: bar for bar in session.bars}
         starts = {bar.start: bar.end for bar in session.bars}
         expected_seed_mark = {session.asof: session.reference}
@@ -165,25 +168,35 @@ def audit(sleeve, sessions, *, opening=None):
                 check(preceding is None, "duplicate_creation")
                 check(at == o.created_at and o.signal_at <= at and at in starts, "future_or_off_clock_order")
                 check(o.expires_at.normalize() == session.date and at < o.expires_at, "invalid_day_order")
-                if o.active:
+                if strategy is not None:
+                    strategy.check_order(check, same, session, o, cash, shares, shares - today,
+                                         anchor, moved_at, generation, quota, seed_cash, seed_shares,
+                                         seed_gross, last_seed_fill, expected_seed_mark, lower, upper)
+                if o.active and (strategy is None or o.parent_id == "seed"):
                     mark = expected_seed_mark.get(o.signal_at)
                     check(o.parent_id == "seed" and o.side == 1 and o.signal_at <= at
                           and mark is not None and o.expires_at == starts.get(at),
                           "invalid_seed_signal")
                     if mark:
-                        same(o.limit, min(upper, rounded(mark * (1 + sleeve.collar / 10000), tick)),
+                        same(o.limit, min(upper, price_round(mark * (1 + sleeve.collar / 10000), tick)),
                              "seed_price")
                     check(seed_budget is not None and seed_cash + o.qty * o.limit + fee(o.qty * o.limit)
                           <= seed_budget + TOL, "seed_budget")
-                else:
+                elif not o.active:
                     if anchor is None and seed_shares:
                         anchor = rounded(seed_gross / seed_shares, tick)
                         moved_at = o.signal_at
                         check(last_seed_fill <= moved_at <= at, "seed_anchor_timing")
+                    signal_at = moved_at
+                    if moved_at is not None and strategy is not None and case.kind != "S0":
+                        signal_at = max(moved_at, session.asof)
                     check(anchor is not None and str(o.parent_id) == f"grid-{generation}-{o.side}"
-                          and moved_at == o.signal_at and grid_qty > 0, "grid_signal")
+                          and signal_at == o.signal_at and grid_qty > 0, "grid_signal")
                     if anchor is not None:
-                        same(o.limit, anchor - o.side * case.spacing, "grid_spacing")
+                        spacing = case.spacing if strategy is None else strategy.width(anchor, moved_at, o.side)
+                        check(spacing is not None, "grid_width_warmup")
+                        if spacing is not None:
+                            same(o.limit, rounded(anchor - o.side * spacing, tick), "grid_spacing")
                     same(o.qty, quota[o.side], "grid_order_remaining")
             elif status == "submitted":
                 check(preceding == "created" and at == o.submitted_at, "invalid_submission")
@@ -235,13 +248,13 @@ def audit(sleeve, sessions, *, opening=None):
                 cash -= o.side * qty * price + charged
                 cash_floor = min(cash_floor, cash)
                 same(f["cash_after"], cash, "incorrect_fill_cash")
-                if o.active:
+                if o.active and (strategy is None or o.parent_id == "seed"):
                     last_seed_fill = at
                     seed_shares += qty
                     seed_gross += qty * price
                     seed_cash += qty * price + charged
-                else:
-                    edge = tuple(sorted((rounded(o.limit + o.side * case.spacing, tick), rounded(o.limit, tick))))
+                elif not o.active:
+                    edge = tuple(sorted((rounded(anchor, tick), rounded(o.limit, tick))))
                     # Integer tick keys avoid grouping artifacts from floating-point arithmetic.
                     edge = tuple(round(x / tick) for x in edge)
                     pair_legs[(epoch, *edge)][o.side].append((qty, price, charged))
@@ -250,6 +263,8 @@ def audit(sleeve, sessions, *, opening=None):
                         anchor, moved_at = o.limit, at
                         generation += 1
                         quota = dict.fromkeys((1, -1), grid_qty)
+                        if strategy is not None:
+                            quota = strategy.complete(at, grid_qty)
             elif status in {"expired", "cancelled"}:
                 check(preceding in LIVE, "cancel_without_live_order")
                 if status == "expired":
@@ -300,6 +315,8 @@ def audit(sleeve, sessions, *, opening=None):
             check(item.get("type") == "record" and item.get("date") == session.date, "record_date")
             same(item.get("shares", float("inf")), shares, "record_shares")
             adjustment_count += 1
+        if strategy is not None:
+            strategy.snapshot(check, same, session, snapshot, anchor, generation)
         max_cash_error = max(max_cash_error, abs(snapshot["cash"] - cash))
         max_nav_error = max(max_nav_error, abs(snapshot["market_value"] + snapshot["cash"] - marked - cash))
     check(event is None and next(trades, None) is None, "unconsumed_order_events_or_fills")
@@ -311,12 +328,12 @@ def audit(sleeve, sessions, *, opening=None):
         same(order.filled, executed[oid], "order_filled_quantity")
         same(order.gross, notionals[oid], "order_gross")
         same(order.commission, fees[oid], "order_fee")
-    count, net, gross = paired_totals(pair_legs, initial_qty)
+    count, net, gross = paired_totals(pair_legs, initial_qty or 100)
     check(count == sleeve.pair_count(), "pair_count")
     same(net, sleeve.pairs.profit, "pair_net_profit")
     same(gross, sleeve.pairs.gross_profit, "pair_gross_profit")
     same(cash_floor, sleeve.cash_floor, "cash_minimum")
-    if case.weight:
+    if case.weight and strategy is None:
         check(sleeve.seed_at is not None and seed_shares > 0, "missing_initial_allocation")
     result = dict(sleeve=sleeve.code, passed=not errors, errors=sum(errors.values()),
                   details="; ".join(f"{name}={n}" for name, n in sorted(errors.items())),

@@ -1,0 +1,15 @@
+[experiment]
+capitals = [5000, 100000]
+monthly = [0, 1000, 2000]
+train_fraction = 0.6
+validation_fraction = 0.2
+daily_warmup = 253
+daily_train_years = 5
+daily_validation_years = 1
+daily_test_years = 1
+daily_step_years = 1
+fees = [[1.5, 0, 0], [0, 0, 0], [1, 0, 0], [2, 0, 0], [1.5, 0.1, 0], [1.5, 1, 0], [1.5, 5, 0], [1.5, 0, 1], [1.5, 0, 3]]
+
+[regimes]
+direction_threshold = 0.05
+atr_threshold = 0.02

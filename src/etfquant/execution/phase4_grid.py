@@ -252,7 +252,7 @@ class Sleeve:
             else:
                 self.blocked.pop(side, None)
 
-    def account(self, fill):
+    def account(self, fill, *, pair=True):
         qty, price, fee = fill["qty"], fill["price"], fill["commission"]
         if fill["side"] == 1:
             cost = price + fee / qty
@@ -270,7 +270,7 @@ class Sleeve:
                     self.lots.appendleft((old_qty - used, old_cost))
             self.basis -= cost
             self.realized += qty * price - fee - cost
-        if fill["parent_id"] != "seed":
+        if pair and fill["parent_id"] != "seed":
             self.pairs.add(self.pair_edge(fill["order_id"]), fill["side"], qty, price, fee)
 
     def pair_edge(self, order_id):

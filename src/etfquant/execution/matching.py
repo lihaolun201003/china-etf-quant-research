@@ -11,6 +11,7 @@ from .oms import EPS
 
 BAR_MINUTES = (5, 10, 15, 30, 60)
 SESSION_OPEN_MINUTES = (9 * 60 + 30, 13 * 60)
+DAILY_OPEN_TO_CLOSE = 330
 
 
 @dataclass(frozen=True)
@@ -88,11 +89,14 @@ def candidate(order, candle, lower, upper, assumption, tick, slippage_bps):
 
 class Matcher:
     """Consume closed bar batches once. Historical and paper live use the same method."""
-    def __init__(self, book, mode="base", *, skip_two_sided=False, adverse_ticks=0):
+    def __init__(self, book, mode="base", *, skip_two_sided=False, adverse_ticks=0, daily=False):
         self.book = book
         self.assumption = ASSUMPTIONS[mode]
         self.skip_two_sided = skip_two_sided
         self.adverse_ticks = adverse_ticks
+        if daily and not skip_two_sided:
+            raise ValueError("Daily matching requires ambiguous two-sided fills to be skipped")
+        self.daily = daily
 
     def on_bars(self, bars):
         bars = tuple(bars)
@@ -101,9 +105,10 @@ class Matcher:
         at = bars[0].end
         minute = at.hour * 60 + at.minute
         width = bars[0].minutes
-        if (width not in BAR_MINUTES or at != at.floor("min") or
-                not any(0 < minute - start <= 120 and (minute - start) % width == 0
-                        for start in SESSION_OPEN_MINUTES)):
+        on_grid = (width == DAILY_OPEN_TO_CLOSE and minute == 15 * 60 if self.daily else
+                   width in BAR_MINUTES and any(0 < minute - start <= 120 and (minute - start) % width == 0
+                                                for start in SESSION_OPEN_MINUTES))
+        if not on_grid or at != at.floor("min"):
             raise ValueError("Bar end is outside the exchange grid for its period")
         if self.book.last_bar is not None and at <= self.book.last_bar:
             raise ValueError("Duplicate or out-of-order bar batch")

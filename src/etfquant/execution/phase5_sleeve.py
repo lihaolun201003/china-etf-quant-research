@@ -48,8 +48,8 @@ class LongSleeve(Sleeve):
     def pair_edge(self, order_id):
         return self.epoch, *super().pair_edge(order_id)
 
-    def account(self, fill):
-        super().account(fill)
+    def account(self, fill, *, pair=True):
+        super().account(fill, pair=pair)
         self.charged += fill["commission"]
 
     def end(self, session, snapshot):

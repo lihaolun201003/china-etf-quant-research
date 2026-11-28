@@ -1,2 +1,5 @@
 results/phase7_capital_scaling/* -text
 results/phase8_monthly_contribution/* -text
+results/phase9_single_etf_strategies/* -text
+configs/phase9.toml text eol=lf
+configs/phase9_historical_actions.csv text eol=lf

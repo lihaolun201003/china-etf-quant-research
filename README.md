@@ -13,6 +13,17 @@ uv run pytest -q
 
 没有 uv 时，可使用 Python 3.11 虚拟环境并执行 `python -m pip install -e ".[test]"`。激活后使用下文命令时去掉 `uv run`。
 
+## Phase 9 上证50 ETF 单标的多策略实验
+
+[Phase 9 报告](docs/reports/PHASE_9_SINGLE_ETF_STRATEGIES_REPORT.md) · [按区间排名](results/phase9_single_etf_strategies/strategy_ranking.csv) · [样本外测试](results/phase9_single_etf_strategies/out_of_sample_results.csv) · [结果目录](results/phase9_single_etf_strategies/)
+
+只回放 510050，对比固定网格、ATR 和百分比网格、海龟突破、再平衡、日线趋势、趋势过滤、状态切换及持有对照。沿用 Phase 7/8 的本地分钟行情与 DuckDB 原价日线快照，分别评估分钟留出区间、日线滚动样本外、费用压力和月度追加。
+
+```powershell
+uv run --locked --python 3.11 python -m etfquant.execution.phase9 --workers 12
+uv run --locked --python 3.11 python -m etfquant.execution.phase9_report
+```
+
 ## Phase 3 五分钟自主量化比赛
 
 [Phase 3 完整报告](docs/reports/PHASE_3_AUTONOMOUS_TRADING_REPORT.md) · [半年探索榜](results/phase3/leaderboard_A.csv) · [留出比赛榜](results/phase3/leaderboard_B.csv) · [图表](results/phase3/figures/) · [PPO 权重](models/phase3/)

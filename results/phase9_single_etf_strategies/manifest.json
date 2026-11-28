@@ -1,0 +1,169 @@
+{
+  "code": "510050",
+  "configuration": {
+    "experiment": {
+      "capitals": [
+        5000,
+        100000
+      ],
+      "monthly": [
+        0,
+        1000,
+        2000
+      ],
+      "train_fraction": 0.6,
+      "validation_fraction": 0.2,
+      "daily_warmup": 253,
+      "daily_train_years": 5,
+      "daily_validation_years": 1,
+      "daily_test_years": 1,
+      "daily_step_years": 1,
+      "fees": [
+        [
+          1.5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          1.5,
+          0.1,
+          0
+        ],
+        [
+          1.5,
+          1,
+          0
+        ],
+        [
+          1.5,
+          5,
+          0
+        ],
+        [
+          1.5,
+          0,
+          1
+        ],
+        [
+          1.5,
+          0,
+          3
+        ]
+      ]
+    },
+    "regimes": {
+      "direction_threshold": 0.05,
+      "atr_threshold": 0.02
+    }
+  },
+  "pinned": {
+    "minute_sha256": "43989dc6af1efa51b81b4980e3d1f9506c6a9ca3f47ab621605d3f165d9a69b2",
+    "database_sha256": "5ef973951ecc7d602c1894f26d5ef6cfa0568d98ce5f9fc61ad2d4866421a5e7",
+    "source_manifest_sha256": "b75042c1bc54c3d455a9a0e7ba3b7c53ffa9b06fdd47e6a8b2403118e02efdb3",
+    "experiment_config_sha256": "fc3632f10cc5084fa7d17f93456f03bdb06c56723325265344b488b3050925b5",
+    "base_config_sha256": "57a91583a04728020a2cb1639d748b6ce641b13faef2637a5fea7fa0d79a3c7d",
+    "sessions": 125,
+    "bars_per_etf": 6000,
+    "zero_volume_bars": {
+      "510050": 0,
+      "510300": 0
+    }
+  },
+  "training_accounts": 20832,
+  "audited_accounts": 5276,
+  "fills": 453776,
+  "parameter_freeze_sha256": "4f991dda84b6aaf9b675fb55b75e1e7ffe157b3740dd2293eb7e4aab7f115d98",
+  "neighborhood_freeze_sha256": "650c8ff68b4d42be70bcdf454a12be8b4c96a9cafc9111fb0ed0dcd8c2af0605",
+  "prefix_signal_audit": "passed",
+  "temporal_partition_audit": "passed",
+  "disclosure_sources": [
+    "https://www.chinaamc.com/product/fundLishifenhong.do?fundcode=510050"
+  ],
+  "source_files": {
+    "configs/phase9.toml": "124f42cb8b98450b4fd194a869d78c79a8c2020a39adf4f662d7b2422dd08236",
+    "configs/phase9_historical_actions.csv": "a83457f1ca719cae5251264f878aaf87a36d980cc40f51fc087de9c5831d007d",
+    "results/phase7_capital_scaling/scaled_quantity.csv": "7a3a0e4c5895fff4fd99ae9d02ddacfca531ca417723996937ed6185fccdb6a5",
+    "results/phase8_monthly_contribution/baseline.csv": "b394bf808c87b0c5fb648303be295c831767544b5f55042ec92a4316bce2b47e"
+  },
+  "data_coverage": {
+    "half_5m": {
+      "start": "2026-05-28",
+      "end": "2026-11-27",
+      "sessions": 125,
+      "bars": 6000
+    },
+    "half_15m": {
+      "start": "2026-05-28",
+      "end": "2026-11-27",
+      "sessions": 125,
+      "bars": 2000
+    },
+    "half_30m": {
+      "start": "2026-05-28",
+      "end": "2026-11-27",
+      "sessions": 125,
+      "bars": 1000
+    },
+    "year_30m": {
+      "start": "2025-11-28",
+      "end": "2026-11-27",
+      "sessions": 242,
+      "bars": 1936
+    },
+    "half_60m": {
+      "start": "2026-05-28",
+      "end": "2026-11-27",
+      "sessions": 125,
+      "bars": 500
+    },
+    "year_60m": {
+      "start": "2025-11-28",
+      "end": "2026-11-27",
+      "sessions": 242,
+      "bars": 968
+    },
+    "daily": {
+      "start": "2006-03-10",
+      "end": "2026-11-27",
+      "sessions": 5037,
+      "bars": 5037
+    }
+  },
+  "output_files": {
+    "audit.csv": "03e1ced68423ada40c6e5d7fcfcc9dbb9e25fedd05f5de6dfeebb8a7a59cd60f",
+    "baseline_reproduction.csv": "e17dc281afd325a94c77282dda907d77166e8c53088b1d924179c7608f17151b",
+    "capital_comparison.csv": "45c2941335590249502db16f946b995f05e6b06b5e4f6ace407f312b2e91067d",
+    "corporate_actions.csv": "5920c60396c2cf486a281379dee596217d0d31fc2ddfb3a6450f1e0d98fea8fb",
+    "daily_accounts.csv.gz": "10237172d9776f8f1e773deab2c5da08663544efca3ec242b27e61cf2c1eb497",
+    "fee_sensitivity.csv": "7299f7b7cb0f11e23f748c731df1c82be0dd90e58abb4cb4e0df2803af9d1801",
+    "fills.csv.gz": "8e9c793a1555fa3e149e735506f743d09b6e12a28fcc229babe2d00b861d858d",
+    "market_regime_results.csv": "cf1715dff245da9b60206395cd326bdff7f2d3fef467a5ff3ada05d60ef5debb",
+    "monthly_contribution.csv": "a279437267b70df6f2eff2e147c40ffcbcd6674e04de88742e2a27fe2c225d51",
+    "monthly_returns.csv": "d517aaeb8561fc027a1a50e3f2e58cd1c7b444dd455e757e3faa6723f6b9b511",
+    "neighborhood_freeze.csv": "650c8ff68b4d42be70bcdf454a12be8b4c96a9cafc9111fb0ed0dcd8c2af0605",
+    "orders.csv.gz": "5323338ade3fbc400cad33818858fe4eced90a0c9cca2907ca736803010ca0e0",
+    "out_of_sample_results.csv": "d0210b19c06be8bca0c7da300af510ff52cefe4a678bacddded1cc1388dc4225",
+    "parameter_freeze.csv": "4f991dda84b6aaf9b675fb55b75e1e7ffe157b3740dd2293eb7e4aab7f115d98",
+    "parameter_sensitivity.csv": "41c81849a95f6a3ceb80748415f2409fdadb390e8dd60d68ac6cac061abbc00a",
+    "strategy_parameters.csv": "3c12ebc6d80f78d5e9e8a6f0306769bc31a6409542f42570680902097d755658",
+    "strategy_ranking.csv": "16b9fa35726815a2e253e0017be4aeb6b1d43818c8c74b0cd86858bd9546238a",
+    "summary.csv": "d5de064310c32a78fc0f89c175712df15d5124219f0b7778c1a6e9d5680ea827",
+    "training_results.csv": "3aef6e3300e728c47657af1503944167a6b8d1a511c792891807a2c8a1e028d1",
+    "validation_results.csv": "1946569bbcd708b0ecbda6727acd0c0593c5d12ac2125d3320d795764e5c0996"
+  }
+}
