@@ -1,0 +1,51 @@
+name: Phase 6 paper report notifications
+on:
+  push:
+    branches:
+      - codex/phase6-daily-reports
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: phase6-paper-report-notifications
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Announce reports without duplicating dated Issues
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          current_issues="$(mktemp)"
+          gh api --paginate "repos/$repo/issues?state=all&per_page=100" --jq '.[].body // ""' > "$current_issues"
+          gh api "repos/$repo/git/trees/$GITHUB_SHA?recursive=1" --jq '.tree[].path' > paths.txt
+          while IFS= read -r path; do
+            [[ "$path" =~ ^reports/phase6/(tests/)?([0-9]{4}-[0-9]{2}-[0-9]{2})\.md$ ]] || continue
+            fixture="${BASH_REMATCH[1]}"
+            day="${BASH_REMATCH[2]}"
+            scope=live
+            if [[ -n "$fixture" ]]; then scope=test; fi
+            marker="<!-- phase6-report:$day:$scope -->"
+            if grep -Fq -- "$marker" "$current_issues"; then continue; fi
+            csv="${path%.md}.csv"
+            grep -Fxq -- "$csv" paths.txt
+            body="$(mktemp)"
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$repo/contents/$path?ref=$GITHUB_SHA" > report.md
+            title="$(sed -n '1s/^# //p' report.md)"
+            [[ -n "$title" ]]
+            {
+              printf '%s\n\n' "$marker"
+              printf '@lihaolun201003\n\n'
+              if [[ "$scope" == test ]]; then printf '**虚构数据，仅用于部署测试。**\n\n'; fi
+              awk '/^### 模拟账户排行榜/{show=1;print;next} /^### /&&show{exit} show{print}' report.md
+              printf '\n[Markdown 日报](https://github.com/%s/blob/%s/%s) · [CSV 日报](https://github.com/%s/blob/%s/%s)\n' "$repo" "$GITHUB_SHA" "$path" "$repo" "$GITHUB_SHA" "$csv"
+              printf '\n全部账户均为模拟交易，不涉及真实资金。\n'
+            } > "$body"
+            gh issue create --repo "$repo" --title "$title" --body-file "$body"
+            printf '%s\n' "$marker" >> "$current_issues"
+          done < paths.txt
