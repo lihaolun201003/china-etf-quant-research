@@ -1,0 +1,49 @@
+{
+  "configuration_sha256": "d39d00f931a118d4b43d95ccf1454e605a5a91ad391074614f0798f014dbc08a",
+  "python": "3.11.16",
+  "pandas": "2.3.3",
+  "numpy": "2.4.6",
+  "inputs": {
+    "510050": {
+      "first": "2005-02-23",
+      "last": "2026-11-27",
+      "sessions": 5290,
+      "distributions_on_sample": 18,
+      "market_sha256": "04815ffdc9e6134999214ecf28cf8c585c66b1324246beab5e16a7c2ac465a19"
+    },
+    "510300": {
+      "first": "2012-05-28",
+      "last": "2026-11-27",
+      "sessions": 3525,
+      "distributions_on_sample": 14,
+      "market_sha256": "72fd6e82bc36689a76b49e84107a13c60813d38d4e9188729934f008c11ed91b"
+    }
+  },
+  "reports": {
+    "strategy_results.csv": 2762,
+    "dividend_strategy_results.csv": 72,
+    "profit_reinvestment_results.csv": 184,
+    "account_allocation_results.csv": 272,
+    "capital_comparison.csv": 240,
+    "monthly_investment_results.csv": 720,
+    "cost_sensitivity.csv": 352,
+    "daily_matching_sensitivity.csv": 32,
+    "start_date_results.csv": 280,
+    "calendar_year_results.csv": 728,
+    "walk_forward_results.csv": 666,
+    "selection_train_validation.csv": 968,
+    "parameter_freeze.csv": 33,
+    "holdout_parameter_sensitivity.csv": 408,
+    "extrema_detection_results.csv": 6840,
+    "compounding_scenarios.csv": 360
+  },
+  "detail_rows": {
+    "daily": 77728,
+    "fills": 10780,
+    "transfers": 639,
+    "events": 5760,
+    "independent_runs": 32,
+    "independent_max_error": 5.820766091346741e-11
+  },
+  "maximum_audit_error": 2.6775524020195007e-09
+}

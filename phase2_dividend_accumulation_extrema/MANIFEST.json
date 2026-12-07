@@ -1,0 +1,304 @@
+{
+  "schema": 1,
+  "experiment": "ETF dividend accumulation and extrema",
+  "end": "2026-11-27",
+  "symbols": [
+    "510050",
+    "510300"
+  ],
+  "run": {
+    "configuration_sha256": "d39d00f931a118d4b43d95ccf1454e605a5a91ad391074614f0798f014dbc08a",
+    "python": "3.11.16",
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "inputs": {
+      "510050": {
+        "first": "2005-02-23",
+        "last": "2026-11-27",
+        "sessions": 5290,
+        "distributions_on_sample": 18,
+        "market_sha256": "04815ffdc9e6134999214ecf28cf8c585c66b1324246beab5e16a7c2ac465a19"
+      },
+      "510300": {
+        "first": "2012-05-28",
+        "last": "2026-11-27",
+        "sessions": 3525,
+        "distributions_on_sample": 14,
+        "market_sha256": "72fd6e82bc36689a76b49e84107a13c60813d38d4e9188729934f008c11ed91b"
+      }
+    },
+    "reports": {
+      "strategy_results.csv": 2762,
+      "dividend_strategy_results.csv": 72,
+      "profit_reinvestment_results.csv": 184,
+      "account_allocation_results.csv": 272,
+      "capital_comparison.csv": 240,
+      "monthly_investment_results.csv": 720,
+      "cost_sensitivity.csv": 352,
+      "daily_matching_sensitivity.csv": 32,
+      "start_date_results.csv": 280,
+      "calendar_year_results.csv": 728,
+      "walk_forward_results.csv": 666,
+      "selection_train_validation.csv": 968,
+      "parameter_freeze.csv": 33,
+      "holdout_parameter_sensitivity.csv": 408,
+      "extrema_detection_results.csv": 6840,
+      "compounding_scenarios.csv": 360
+    },
+    "detail_rows": {
+      "daily": 77728,
+      "fills": 10780,
+      "transfers": 639,
+      "events": 5760,
+      "independent_runs": 32,
+      "independent_max_error": 5.820766091346741e-11
+    },
+    "maximum_audit_error": 2.6775524020195007e-09
+  },
+  "repository_inputs": {
+    "uv.lock": "c9f3fb9d15ad8e2bc049ebd3a5835f657f1f2c8dc732c7a175207e82465d65c9",
+    "configs/experiment.toml": "57a91583a04728020a2cb1639d748b6ce641b13faef2637a5fea7fa0d79a3c7d",
+    "configs/phase4_grid.toml": "fc3632f10cc5084fa7d17f93456f03bdb06c56723325265344b488b3050925b5",
+    "configs/phase5_actions.csv": "faa7f0fd2a8069cde725909a216f7dec4b6e9bd4cdb4ccf3a64e939d640332d9",
+    "results/phase4_grid/fee_sensitivity.csv": "8424d2c5879030d40d953230f0cb28bca27a12e992896a24ea884078773b795a",
+    "results/phase7_capital_scaling/manifest.json": "a68662fdf4cd3fb834a5188d55b2148a595197655e865db7500f4ca9b03cd86a"
+  },
+  "files": {
+    ".gitattributes": {
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "__init__.py": {
+      "bytes": 70,
+      "sha256": "38fd851edf9c3a0c5ff653c095ca6b2cabadccb77ed09ce069b41d97c4914d45"
+    },
+    "account_allocation_results.csv": {
+      "bytes": 185891,
+      "sha256": "71cf15d768da1db49db5cbaafcfc0223687e432bfabd9ae11822e84a06dfa7d5"
+    },
+    "annual_target_frequency.csv": {
+      "bytes": 2192,
+      "sha256": "9a4571f9066018e50b835688654d9bf2f3fbffa0df2c74b56e391c24ee094957"
+    },
+    "audit.py": {
+      "bytes": 9138,
+      "sha256": "42c41a9dc8de490ab975da6350b74229e8f669ef9abd86b391e41aef16e37bb6"
+    },
+    "calendar_year_results.csv": {
+      "bytes": 452083,
+      "sha256": "8c250bfcd268d3126b78af1227c9974fd100d36ac0a16f10475496ab4c167100"
+    },
+    "capital_comparison.csv": {
+      "bytes": 143341,
+      "sha256": "3f53bd2fcb40f0822a14f6b48559394ecea6a43ca8f355a69b0076501adeda97"
+    },
+    "compounding_scenarios.csv": {
+      "bytes": 26685,
+      "sha256": "2dacf06c18ad83b8269c6ee3d554c8a4969e5c341e6cef9903c86874cb399d27"
+    },
+    "CONCLUSION.md": {
+      "bytes": 5917,
+      "sha256": "d5e9f45a3ca43e0c24f646c11f30be52ca3638627379c3fbe5b267d358e8c2d0"
+    },
+    "cost_sensitivity.csv": {
+      "bytes": 205908,
+      "sha256": "d1e898c1ff57a1c0f7c8983c44e9d048618c88b772c9ce6aab2000c6e0733ebb"
+    },
+    "daily_account_ledger.csv": {
+      "bytes": 27443183,
+      "sha256": "c45faf32c97c7127b940e279983699f6e42a69317c2a1a2260189cd744f3addd"
+    },
+    "daily_data_coverage.csv": {
+      "bytes": 210,
+      "sha256": "27ee335f0e2348d1613a75e6556ac98b24765a6e6b0a03c311656a3fa83c8549"
+    },
+    "daily_matching_sensitivity.csv": {
+      "bytes": 22328,
+      "sha256": "50dc8f6580f404502db8787a5078b383dcc973414e0737bc14bcdd60d049cf14"
+    },
+    "DATA_AUDIT.md": {
+      "bytes": 8295,
+      "sha256": "f33a4ec2a4cfedd52d85350277eaeb6be9fdd2d8a782878d9b22429b8850352f"
+    },
+    "data_audit.py": {
+      "bytes": 3438,
+      "sha256": "b0a7c39b7f7ca3ea395db138f07a46af65d71c5f882ba0c2e0d8e29afcf0f2c9"
+    },
+    "design.py": {
+      "bytes": 6857,
+      "sha256": "d4dac42cfc68f6e5cf7b9e3f36c8de5f1b68fab6767df0f473bd1dde17eabe34"
+    },
+    "dividend_annual.csv": {
+      "bytes": 2359,
+      "sha256": "86a22d5477275cf8a8629623976335a088ca81e878f81348782f171f016b956f"
+    },
+    "dividend_events.csv": {
+      "bytes": 7517,
+      "sha256": "3b158c34a7ee99e8535cee185ccb8bfff49e20a9467d599fbb959626b28b0539"
+    },
+    "dividend_history.csv": {
+      "bytes": 11090,
+      "sha256": "b0467c3069a7b5d53daac45c6dbbe4a79f2abbba0c91626c4b5dba50782a1c6f"
+    },
+    "dividend_strategy_results.csv": {
+      "bytes": 43757,
+      "sha256": "36f7066a4f633bbf2281b061a695aa8df90f4cbdf81dbd046704ce3f84a6f44f"
+    },
+    "engine.py": {
+      "bytes": 37237,
+      "sha256": "2b0254ee6c528e91fcca0359f6fe6e189281e7931b2912da253bb645a38fa91f"
+    },
+    "event_journal.csv.gz": {
+      "bytes": 36337,
+      "sha256": "05c3c3c360c498ad0014f678f4e3e04a53cca0ac041a2e5f6a0f61e32a53aff4"
+    },
+    "experiment.toml": {
+      "bytes": 1114,
+      "sha256": "d39d00f931a118d4b43d95ccf1454e605a5a91ad391074614f0798f014dbc08a"
+    },
+    "extrema.py": {
+      "bytes": 11590,
+      "sha256": "fe398facc70d1ec0e8de44c3bae4a09801616156e1b910691fc6bbb7f9ac5163"
+    },
+    "extrema_detection_results.csv": {
+      "bytes": 2161470,
+      "sha256": "58f6ac496cf38b2c8c549992f16a1e8d5fbad842eb69358b19bbccdb5937e749"
+    },
+    "extrema_method.md": {
+      "bytes": 4677,
+      "sha256": "3ee177cf56fd2f4aa82e91c911f8a06e44ff3e98503b2bd64be84765005d65f7"
+    },
+    "fill_journal.csv.gz": {
+      "bytes": 341352,
+      "sha256": "94bcf6ce7dbe4cddfec34dd8946c24a085b8262f91682afaca777eda024a9eee"
+    },
+    "holdout_parameter_sensitivity.csv": {
+      "bytes": 289054,
+      "sha256": "4cd33e805994a15d55fe5b9393ca2f32a9c673abd012957273b2bde8fdccfd5f"
+    },
+    "independent_audit.csv": {
+      "bytes": 2323,
+      "sha256": "beb5ef23efcaeb40a911939387fd8e832b231f5d9b6f5858835d6f94e1885b79"
+    },
+    "leaderboards.csv": {
+      "bytes": 233698,
+      "sha256": "c60f879f60c309ffba922285fdec1265aa626b01ed4afdf381f3df7c3bf8239f"
+    },
+    "market.py": {
+      "bytes": 4141,
+      "sha256": "9b956113ad1e837e5e2ce210eeb5c9fd004fea1ce9a2e55e69ab0fbf874e8093"
+    },
+    "market_regime_results.csv": {
+      "bytes": 10539,
+      "sha256": "111ee9581247c2baffcfac067f98b7db2f6bbb719f7d4664876b672c1861f118"
+    },
+    "minute.py": {
+      "bytes": 6053,
+      "sha256": "efba34688ccf60df71b8329bf61a5203f50bcc4725fede8bad8e3bd0b7311129"
+    },
+    "minute_benchmark_results.csv": {
+      "bytes": 18462,
+      "sha256": "81945a7a5abf64c25235a051cf9e9679c742823471bfce2d75bdfc6500f59ed9"
+    },
+    "monthly_investment_results.csv": {
+      "bytes": 440580,
+      "sha256": "e164df024a7d1004e8610872f537d8d5f7790f2bf68fa78fc41454e04eef09bb"
+    },
+    "options.py": {
+      "bytes": 13762,
+      "sha256": "0d15311ae162c16b4f2880db3b5558ac4d5b28b26882a99cd60928920c3cf45b"
+    },
+    "options_research.md": {
+      "bytes": 11223,
+      "sha256": "b7012884e2f8c1788edaec54ac04be39622a94b1cc2e0aa5a0ecd75d30514477"
+    },
+    "options_theoretical_scenarios.csv": {
+      "bytes": 148652,
+      "sha256": "721c2176b609f67f5a3c9af5b2a80ca5fc0964ce4ab44d752d0eb3ef5077b63c"
+    },
+    "parameter_freeze.csv": {
+      "bytes": 4153,
+      "sha256": "e3abeab88344f0fd149bc2ad4a835885e05d610f092f67eb74d5b731b79bfa8b"
+    },
+    "parameter_ranges.csv": {
+      "bytes": 10715,
+      "sha256": "0c6f4908f69f8ec97ab16ac5a7b7f09e6ca022c30baa1ca87ed61f71a0a0601b"
+    },
+    "parameter_stability.csv": {
+      "bytes": 9899,
+      "sha256": "25849e6af785b18c0b1a044c7acdb41216534597b206fb145324e9e179572bb2"
+    },
+    "profit_ratio_stability.csv": {
+      "bytes": 2684,
+      "sha256": "5241ef1264d541197aa1200798b0bfef42440ef002f644aad37c0e454631b8dc"
+    },
+    "profit_reinvestment_results.csv": {
+      "bytes": 127910,
+      "sha256": "dcb18d42a8ac0952b7f7c34d6843d2b3dd6f20622abc70d90b517ddb2396ec52"
+    },
+    "rankings.py": {
+      "bytes": 7440,
+      "sha256": "8b8ffe21d01e0a958f167852fe35dc50e2c7eced5f4a42fcde080c271341146d"
+    },
+    "README.md": {
+      "bytes": 4127,
+      "sha256": "f9b0b8f460592476bfebcb71dc148c03951c0204157623fc2b5935d1a533249e"
+    },
+    "REPORT.md": {
+      "bytes": 33723,
+      "sha256": "b4dba7aaf98b1c69396d54c7961acd7b5272a863a8ca634e342e53189a25bc78"
+    },
+    "report.py": {
+      "bytes": 16779,
+      "sha256": "9844082f83062eeeb33453a6c5f2bb197338ecf8337582378f0c82683f75b538"
+    },
+    "run.py": {
+      "bytes": 21039,
+      "sha256": "36f086f9292823bbcd74f13a177af1ac843fcf359bb9afd51881aecd86244d22"
+    },
+    "run_metadata.json": {
+      "bytes": 1570,
+      "sha256": "9b7f0463c49810954ab095d258dcfd5529befcd7a858412ad99222095c1c9350"
+    },
+    "selection_train_validation.csv": {
+      "bytes": 639306,
+      "sha256": "66ac9a5aefa8d998f60c512b817d6b74aa8f774e6f5c532f1489a8677443166a"
+    },
+    "SPEC.md": {
+      "bytes": 6087,
+      "sha256": "80721dd426ff230dbcf8e79716940440213d9ce6377006337c3a0475aee8a4c8"
+    },
+    "start_date_results.csv": {
+      "bytes": 177120,
+      "sha256": "8f5054e38353feb0c61cd2b49ba09723f7b887813876e6a08d04ca8af9916ca3"
+    },
+    "strategy_results.csv": {
+      "bytes": 1715809,
+      "sha256": "3f2200f27fa53b49e02bb0045247034a501a85976bf1e246f7bc9972526b98af"
+    },
+    "test_engine.py": {
+      "bytes": 7333,
+      "sha256": "a90e418257ec86843eed80355e3e1c12fe4fdbc65e0b26b4b82aa22a9d25006a"
+    },
+    "test_extrema_options.py": {
+      "bytes": 4814,
+      "sha256": "6f3baff229eb7e8261ed2a3dc2b67418c2b58962352201dadef306bcf7b8c76d"
+    },
+    "test_market.py": {
+      "bytes": 1865,
+      "sha256": "87b2363022a3466fc4b2d1834bba547f78ab5b8adaecb51f971db19a5647d957"
+    },
+    "transfer_journal.csv.gz": {
+      "bytes": 8233,
+      "sha256": "1bef22c28e6cb2d0cdd4c3d8a04a1357a597bf89a8ad36b3c0aea719c79ea94b"
+    },
+    "VALIDATION.md": {
+      "bytes": 5558,
+      "sha256": "4d2f85d150c7cf629608b1ca45e90a22be3c96ebe4c59c43c2af78154d638a19"
+    },
+    "walk_forward_results.csv": {
+      "bytes": 421092,
+      "sha256": "ad4bb8df106cba63866ecba17c79cc413e7dbf0bb985b981744ff24cc544cadb"
+    }
+  }
+}
